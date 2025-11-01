@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zephyr Flora | Прайс-лист</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F9F6F2;
+            --beige: #EFEAE3;
+            --warm-gray: #E0DAD4;
+            --gold: #C8B18A;
+            --dark-text: #3A342E;
+            --light-text: #8A8379;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--dark-text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .menu-section {
+            width: 40%;
+            background-color: var(--beige);
+            padding: 70px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .photo-section {
+            width: 60%;
+            background-color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+        }
+
+        .menu-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 70px;
+            color: var(--dark-text);
+            position: relative;
+        }
+
+        .menu-title:after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 50px;
+        }
+
+        .price-item {
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(200, 177, 138, 0.25);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .price-item:hover {
+            color: var(--gold);
+            padding-left: 15px;
+        }
+
+        .price-item.active {
+            color: var(--gold);
+            font-weight: 500;
+            padding-left: 15px;
+        }
+
+        .price-item.active:before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .price {
+            font-weight: 500;
+            color: var(--dark-text);
+            font-size: 18px;
+        }
+
+        .price-item.active .price {
+            color: var(--gold);
+        }
+
+        /* ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ ВЕРТИКАЛЬНЫХ КОНТЕЙНЕРОВ */
+        .photo-container {
+            width: 100%;
+            max-width: 700px;
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+            border-radius: 6px;
+            background-color: var(--beige);
+        }
+
+        .photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.7s ease;
+            transform-origin: center;
+        }
+
+        .photo-container:hover .photo.active {
+            transform: scale(1.03);
+        }
+
+        .photo.active {
+            opacity: 1;
+        }
+
+        .photo.inactive {
+            opacity: 0;
+        }
+
+        .contact-info {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            font-size: 15px;
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .decoration {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            font-size: 28px;
+            color: var(--gold);
+            opacity: 0.6;
+        }
+
+        .bouquet-description {
+            position: absolute;
+            bottom: 120px;
+            left: 50px;
+            max-width: 400px;
+            font-size: 15px;
+            color: var(--light-text);
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+
+        .price-item.active+.bouquet-description {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* МЕДИА-ЗАПРОСЫ ДЛЯ АДАПТАЦИИ К МОБИЛЬНЫМ УСТРОЙСТВАМ */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .menu-section,
+            .photo-section {
+                width: 100%;
+            }
+
+            .menu-section {
+                padding: 50px 30px;
+            }
+
+            .photo-section {
+                min-height: 70vh;
+                padding: 30px;
+            }
+
+            .photo-container {
+                max-width: 500px;
+                height: 60vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-title {
+                font-size: 30px;
+            }
+
+            .price-item {
+                padding: 18px 0;
+            }
+
+            .contact-info,
+            .decoration {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                margin-top: 30px;
+            }
+
+            .photo-container {
+                height: 50vh;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-container {
+                height: 40vh;
+                max-width: 300px;
+            }
+
+            .bouquet-description {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-top: 15px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <section class="menu-section">
+            <div class="logo">ZEPHYR FLORA</div>
+            <h1 class="menu-title">Художественные Букеты</h1>
+            <ul class="price-list">
+                <li class="price-item active" data-photo="image1.jpg">
+                    <span>Мини-букет (до 18 см)</span>
+                    <span class="price">2 200 ₽</span>
+                </li>
+                <div class="bouquet-description">Нежный миниатюрный букет, идеальный в качестве небольшого подарка или
+                    дополнения к основному подарку.</div>
+
+                <li class="price-item" data-photo="image2.jpg">
+                    <span>Букет 18 см</span>
+                    <span class="price">2 700 ₽</span>
+                </li>
+                <div class="bouquet-description">Элегантный букет среднего размера с тщательно подобранной композицией
+                    из зефирных цветов.</div>
+
+                <li class="price-item" data-photo="image3.jpg">
+                    <span>Букет 21 см</span>
+                    <span class="price">3 200 ₽</span>
+                </li>
+                <div class="bouquet-description">Пышная композиция с увеличенным количеством деталей и более сложным
+                    дизайном.</div>
+
+                <li class="price-item" data-photo="image4.jpg">
+                    <span>Букет 23 см</span>
+                    <span class="price">3 700 ₽</span>
+                </li>
+                <div class="bouquet-description">Роскошный букет с гармоничным сочетанием текстур и оттенков, создающий
+                    эффект объема.</div>
+
+                <li class="price-item" data-photo="image5.jpg">
+                    <span>Букет 25 см</span>
+                    <span class="price">4 000 ₽</span>
+                </li>
+                <div class="bouquet-description">Великолепная композиция премиум-класса с использованием эксклюзивных
+                    элементов декора.</div>
+
+                <li class="price-item" data-photo="image6.jpg">
+                    <span>Букет 28 см</span>
+                    <span class="price">4 500 ₽</span>
+                </li>
+                <div class="bouquet-description">Изысканный крупный букет, создающий впечатляющий визуальный эффект и
+                    станет центром внимания.</div>
+
+                <li class="price-item" data-photo="image7.jpg">
+                    <span>Букет более 30 см</span>
+                    <span class="price">5 000 ₽ и более</span>
+                </li>
+                <div class="bouquet-description">Эксклюзивная композиция премиум-класса, создаваемая индивидуально по
+                    вашим пожеланиям.</div>
+            </ul>
+            <div class="contact-info">
+                <p>+7 (906) 416-80-90</p>
+            </div>
+            <div class="decoration">✦</div>
+        </section>
+
+        <section class="photo-section">
+            <div class="photo-container">
+                <img src="https://photos.app.goo.gl/abYt7ALt2fVnWQkv5" alt="Мини-букет из зефира" class="photo active"
+                    id="image1.jpg">
+                <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80"
+                    alt="Букет 18 см" class="photo inactive" id="image2.jpg">
+                <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80"
+                    alt="Букет 21 см" class="photo inactive" id="image3.jpg">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80"
+                    alt="Букет 23 см" class="photo inactive" id="image4.jpg">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80"
+                    alt="Букет 25 см" class="photo inactive" id="image5.jpg">
+                <img src="https://images.unsplash.com/photo-1587334895499-5c3756d057c4?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80"
+                    alt="Букет 28 см" class="photo inactive" id="image6.jpg">
+                <img src="https://images.unsplash.com/photo-1590069260009-7d1bd6a427ec?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1356&q=80"
+                    alt="Букет более 30 см" class="photo inactive" id="image7.jpg">
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const priceItems = document.querySelectorAll('.price-item');
+            const bouquetDescriptions = document.querySelectorAll('.bouquet-description');
+
+            priceItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    // Удаляем активный класс у всех элементов
+                    priceItems.forEach(i => i.classList.remove('active'));
+
+                    // Добавляем активный класс к выбранному элементу
+                    this.classList.add('active');
+
+                    // Получаем ID фото для отображения
+                    const photoId = this.getAttribute('data-photo');
+
+                    // Скрываем все фото
+                    document.querySelectorAll('.photo').forEach(photo => {
+                        photo.classList.remove('active');
+                        photo.classList.add('inactive');
+                    });
+
+                    // Показываем выбранное фото
+                    const activePhoto = document.getElementById(photoId);
+                    activePhoto.classList.remove('inactive');
+                    activePhoto.classList.add('active');
+
+                    // Показываем описание для активного элемента
+                    bouquetDescriptions.forEach(desc => {
+                        desc.style.opacity = '0';
+                        desc.style.transform = 'translateY(10px)';
+                    });
+
+                    const activeDescription = this.nextElementSibling;
+                    if (activeDescription && activeDescription.classList.contains('bouquet-description')) {
+                        setTimeout(() => {
+                            activeDescription.style.opacity = '1';
+                            activeDescription.style.transform = 'translateY(0)';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
